@@ -39,6 +39,23 @@
         "response-formatting",
         "next-steps"
       ]
+    },
+    {
+      "name": "simple-stick",
+      "description": "Apply Steve Jobs' simplicity rule and Ken Segall's Simple Stick to code, plans, writing and designs: find the simple version first, then cut what nobody would miss.",
+      "version": "0.1.0",
+      "author": {
+        "name": "givtaj",
+        "url": "https://github.com/givtaj"
+      },
+      "source": "./plugins/simple-stick",
+      "category": "productivity",
+      "homepage": "https://github.com/givtaj/claude-skills/tree/main/plugins/simple-stick",
+      "tags": [
+        "simplicity",
+        "design-principles",
+        "code-quality"
+      ]
     }
   ]
 }

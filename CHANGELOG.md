@@ -31,3 +31,14 @@ All notable changes to published plugins are recorded here. Versions follow sema
 ### Validation status
 
 - Structural validation only; host-level replay in Claude Code is pending.
+
+## simple-stick 0.1.0 - Unreleased
+
+### Added
+
+- Preview of Simple Stick, written for this repository. It applies Steve Jobs' simplicity rule and Ken Segall's Simple Stick from *Insanely Simple* to an agent's own work: state the purpose in one sentence, find the simple version before building, cut what nobody would miss, and report notable cuts in one line.
+- Guardrails: stated requirements override the Stick, error handling, validation, security checks and tests stay, and cuts to code nobody asked to change are suggested rather than made.
+
+### Validation status
+
+- Structural validation only; host-level replay in Claude Code is pending.

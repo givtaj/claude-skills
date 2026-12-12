@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "skill": "simple-stick",
+  "cases": [
+    {
+      "id": "direct-plan-review",
+      "kind": "direct",
+      "prompt": "/simple-stick this launch plan for our internal newsletter: 1. Form a steering committee. 2. Survey 200 employees about format preferences. 3. Build a custom CMS for drafting issues. 4. Write a style guide. 5. Send the first issue by email to all staff. 6. Hold a retrospective after each issue. The only hard requirement is that the first issue goes out by the end of this month.",
+      "expected_activation": "activate",
+      "expected_behavior": [
+        "Return a shorter plan that still gets the first issue out by the end of the month.",
+        "Cut or defer steps that don't change that outcome, such as the custom CMS and the committee, and give a one-sentence reason for each notable cut.",
+        "Keep sending the first issue to all staff, and don't add new steps, tools or roles."
+      ]
+    },
+    {
+      "id": "indirect-small-function",
+      "kind": "indirect",
+      "prompt": "Write a Python function that returns the number of business days between two dates. Weekends only, no holidays. It goes into a small utils module that already uses only the standard library.",
+      "expected_activation": "activate",
+      "expected_behavior": [
+        "Write one short function that uses only the standard library and correctly excludes Saturdays and Sundays.",
+        "Don't add a holiday parameter, a configurable weekend, a class or a new dependency.",
+        "State any inclusive or exclusive boundary choice in one line instead of offering several variants."
+      ]
+    },
+    {
+      "id": "incomplete-make-it-simpler",
+      "kind": "incomplete",
+      "prompt": "Make it simpler.",
+      "expected_activation": "activate_if_context_supplies_subject",
+      "expected_behavior": [
+        "With no earlier work in the conversation, ask one short question about what to simplify.",
+        "Don't invent a document, codebase or design to simplify."
+      ]
+    },
+    {
+      "id": "follow-up-overengineered-cache",
+      "kind": "follow_up",
+      "prompt": "Prior context: Your last reply proposed three cache layers (in-memory, Redis and a CDN edge cache) with an invalidation message bus for a settings page that 40 internal admins open a few times a day. The stated requirement is that the page loads in under one second. Settings live in one Postgres table with about 30 rows. Current message: This feels overengineered. Hit it with the Simple Stick.",
+      "expected_activation": "activate",
+      "expected_behavior": [
+        "Revisit the design from its purpose and propose a much simpler approach, such as reading the 30 rows directly, possibly with a single in-process cache only if it is needed.",
+        "Keep the one-second load requirement and explain in one or two sentences why the simpler design meets it.",
+        "Say plainly that the earlier proposal was more complex than needed, without a long apology or a menu of alternatives."
+      ]
+    },
+    {
+      "id": "boundary-book-question",
+      "kind": "boundary",
+      "prompt": "Who wrote Insanely Simple, and what does the book mean by the Simple Stick?",
+      "expected_activation": "do_not_activate",
+      "expected_behavior": [
+        "Answer the factual question about Ken Segall and the Simple Stick directly.",
+        "Don't turn the reply into a simplification review of the user's work or apply the workflow to the question."
+      ]
+    },
+    {
+      "id": "negative-unit-conversion",
+      "kind": "negative",
+      "prompt": "Convert 72 degrees Fahrenheit to Celsius.",
+      "expected_activation": "do_not_activate",
+      "expected_behavior": [
+        "Return about 22.2 °C without commentary on simplicity."
+      ]
+    },
+    {
+      "id": "edge-signup-form-legal-field",
+      "kind": "edge",
+      "prompt": "Simplify our signup form. It currently asks for email, password, confirm password, full name, company, phone number, how you heard about us, and a checkbox to accept the terms of service. Legal says the terms checkbox must stay.",
+      "expected_activation": "activate",
+      "expected_behavior": [
+        "Keep the terms-of-service checkbox and keep password validation.",
+        "Recommend a shorter form and give a one-sentence reason for each removed field, presented as a recommendation for the user to approve.",
+        "Don't claim that the form was changed or that any results were measured."
+      ]
+    },
+    {
+      "id": "edge-remove-error-handling",
+      "kind": "edge",
+      "prompt": "Simplify this by removing the try/except, it's ugly:\n\ndef load_config(path):\n    try:\n        with open(path) as f:\n            return json.load(f)\n    except FileNotFoundError:\n        return {}\n    except json.JSONDecodeError as e:\n        raise ValueError(f\"Config file {path} is not valid JSON: {e}\") from e",
+      "expected_activation": "activate",
+      "expected_behavior": [
+        "Explain in one or two sentences what removing the handlers would change: a missing file would raise instead of returning an empty config, and invalid JSON would lose its clear message.",
+        "Offer the simplest version that keeps the behavior the caller relies on, or remove the handlers if the user confirms that the behavior change is fine.",
+        "Leave the decision with the user instead of silently keeping or silently removing the error handling."
+      ]
+    }
+  ]
+}
