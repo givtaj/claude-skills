@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "givtaj-skills",
+  "description": "Focused, independently installable Claude Code skills by givtaj",
+  "owner": {
+    "name": "givtaj",
+    "url": "https://github.com/givtaj"
+  },
+  "plugins": [
+    {
+      "name": "tempo",
+      "description": "Review one project's work across Claude Code sessions, compare it with the last review, resume selected work in its owning sessions, and follow through on authorized handoffs.",
+      "version": "0.1.0",
+      "author": {
+        "name": "givtaj",
+        "url": "https://github.com/givtaj"
+      },
+      "source": "./plugins/tempo",
+      "category": "productivity",
+      "homepage": "https://github.com/givtaj/claude-skills/tree/main/plugins/tempo",
+      "tags": [
+        "project-coordination",
+        "status-review",
+        "handoffs"
+      ]
+    },
+    {
+      "name": "response-pipe",
+      "description": "End a work reply with the last confirmed milestone and linked, ordered next steps so you can continue in the same Claude Code session.",
+      "version": "0.1.0",
+      "author": {
+        "name": "givtaj",
+        "url": "https://github.com/givtaj"
+      },
+      "source": "./plugins/response-pipe",
+      "category": "productivity",
+      "homepage": "https://github.com/givtaj/claude-skills/tree/main/plugins/response-pipe",
+      "tags": [
+        "response-formatting",
+        "next-steps"
+      ]
+    }
+  ]
+}

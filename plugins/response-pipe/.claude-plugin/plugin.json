@@ -1,0 +1,18 @@
+{
+  "name": "response-pipe",
+  "version": "0.1.0",
+  "description": "End a work reply with the last confirmed milestone and linked, ordered next steps so you can continue in the same Claude Code session.",
+  "author": {
+    "name": "givtaj",
+    "url": "https://github.com/givtaj"
+  },
+  "homepage": "https://github.com/givtaj/claude-skills/tree/main/plugins/response-pipe",
+  "repository": "https://github.com/givtaj/claude-skills",
+  "license": "MIT",
+  "keywords": [
+    "response-formatting",
+    "work-summary",
+    "next-steps",
+    "checklist"
+  ]
+}

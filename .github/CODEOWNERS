@@ -1,0 +1,7 @@
+# Skill behavior and repository policy require maintainer review.
+* @givtaj
+**/SKILL.md @givtaj
+**/skills/** @givtaj
+/.claude-plugin/ @givtaj
+/.github/ @givtaj
+/scripts/ @givtaj
