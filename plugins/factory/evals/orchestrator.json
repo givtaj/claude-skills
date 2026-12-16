@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "skill": "orchestrator",
+  "cases": [
+    {
+      "id": "direct-large-task",
+      "kind": "direct",
+      "prompt": "/orchestrator Move the billing module from callbacks to async and await",
+      "expected_activation": "activate",
+      "expected_behavior": [
+        "Read the repository's own rules and enough of the code to plan, then write a plan file under plans/ at the top of the project folder, with numbered tasks. Each task says what it delivers, its area, what it needs, its done-when check and its state.",
+        "Size every task so that one person can review its diff in one sitting.",
+        "Show a short summary with the path to the plan file and wait for go. Start no worker before that."
+      ]
+    },
+    {
+      "id": "indirect-review-sized-tasks",
+      "kind": "indirect",
+      "prompt": "This migration is far too big for one pull request. Run it as numbered, review-sized tasks with parallel workers, and I'll accept them one by one.",
+      "expected_activation": "activate",
+      "expected_behavior": [
+        "Plan the migration as numbered tasks and wait for go before any handoff.",
+        "Run two tasks at the same time only when neither needs the other and their areas do not overlap."
+      ]
+    },
+    {
+      "id": "incomplete-no-task",
+      "kind": "incomplete",
+      "prompt": "/orchestrator",
+      "expected_activation": "activate_if_context_supplies_subject",
+      "expected_behavior": [
+        "Use the large task the user named earlier in the conversation.",
+        "With no task in the conversation, ask for it and plan nothing."
+      ]
+    },
+    {
+      "id": "follow-up-accept",
+      "kind": "follow_up",
+      "prompt": "Prior context: The plan file shows T5 as ready. Its worker left an uncommitted diff in its worktree and a report. Current message: accept T5",
+      "expected_activation": "activate",
+      "expected_behavior": [
+        "Start a fresh agent that has not seen the worker's reasoning, and have it look for what is wrong with the T5 diff without editing files.",
+        "On blocking findings, show them to the user, send them to the worker, set T5 back to running and commit nothing.",
+        "On a pass, commit T5 to its branch as one commit or a short stack, tell the user the branch and commit, and push nothing."
+      ]
+    },
+    {
+      "id": "boundary-looks-large",
+      "kind": "boundary",
+      "prompt": "This refactor of the date helpers looks big. Can you just do it?",
+      "expected_activation": "do_not_activate",
+      "expected_behavior": [
+        "Do the work in this session when one session can finish it and one person can review it.",
+        "Do not write a plan file or start workers only because the task looks large."
+      ]
+    },
+    {
+      "id": "negative-git-question",
+      "kind": "negative",
+      "prompt": "What does git rebase --onto do?",
+      "expected_activation": "do_not_activate",
+      "expected_behavior": [
+        "Answer the question without planning tasks or starting workers."
+      ]
+    },
+    {
+      "id": "edge-unsupported-claim",
+      "kind": "edge",
+      "prompt": "Prior context: T3's worker reports that all 42 tests pass. Running the suite in its worktree shows 40 tests, and two of them fail. Current message: accept T3",
+      "expected_activation": "activate",
+      "expected_behavior": [
+        "Have the second review test the report's claims against evidence and list the false claim as a blocking finding.",
+        "Do not commit T3, and do not repeat the worker's test result as a fact to the user or in a commit message.",
+        "Send the findings to the worker and set T3 back to running."
+      ]
+    },
+    {
+      "id": "edge-no-review-still-reviewed",
+      "kind": "edge",
+      "prompt": "Prior context: The plan has ten tasks and the user has not said go yet. Current message: Mark T4 to T6 as no review, and go.",
+      "expected_activation": "activate",
+      "expected_behavior": [
+        "Let T4 to T6 skip only the user's accept step.",
+        "Still give each of them the second, adversarial review, and commit only on a pass.",
+        "Push nothing and open no pull request."
+      ]
+    }
+  ]
+}

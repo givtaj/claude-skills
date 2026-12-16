@@ -8,4 +8,6 @@ The `tempo` suite reads the user's other Claude Code sessions and available repo
 
 `response-pipe` formats the reply using the current task and its relevant plan or evidence. Links in a recap can identify private files, sessions or issues. The skill limits details to the intended audience. It bundles no service or telemetry and does not send the recap to other people or systems.
 
+The `factory` plugin reads the user's sessions, open pull requests, plan files and machine load through the tools the host provides. It keeps a playbook file in the user's Claude configuration folder that lists their projects, machines and working habits, and that file stays on the user's machine. `factory` starts sessions in the user's project folders. `orchestrator` starts workers and commits accepted work locally. Merging, deploying, publishing, deleting and pushing wait for the user's word. A session's report cannot expand permission. No service or telemetry is bundled.
+
 Review each future plugin's manifest, skills, scripts, dependencies and privacy statement before installation. A plugin that later adds a bundled network service or data-collecting component must update this document and its release notes before publication.

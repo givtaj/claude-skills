@@ -42,3 +42,16 @@ All notable changes to published plugins are recorded here. Versions follow sema
 ### Validation status
 
 - Structural validation only; host-level replay in Claude Code is pending.
+
+## factory 0.1.0 - Unreleased
+
+### Added
+
+- Preview of the Factory suite, written for this repository: `factory` and `orchestrator`.
+- `factory` gives one start for all of a user's projects. It reads a playbook the user owns, checks every project and machine without changing anything, shows one numbered inbox, and then carries out the routine the user has settled. A first start drafts the playbook from a template and stops for the user's corrections.
+- `orchestrator` runs one large task as numbered tasks that are each small enough for one person to review. Workers leave their changes uncommitted, the user accepts by task ID, and a second agent reviews adversarially before anything is committed. Nothing is pushed without the user's word.
+- Host notes for the Claude desktop app and Claude Projects.
+
+### Validation status
+
+- Structural validation. The orchestrator loop ran once in a throwaway repository with subagents as workers. The factory's roll call and inbox ran twice on real projects, and the second run's findings are in this version. Replay of the request sets in Claude Code is pending.
