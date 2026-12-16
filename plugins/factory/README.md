@@ -25,6 +25,8 @@ State lives in files, so a new day starts from the files. The factory has its pl
 
 The playbook is one file that you own, at `~/.claude/factory-playbook.md`. It lists your projects, your machines, the routine you want at every start and what always waits for you. On a first start the factory drafts it from a [template](skills/factory/references/playbook-template.md), marks every line you did not state yourself as suggested, and stops so that you can correct it.
 
+The playbook also lists your blockers. A blocker is a problem that stops work in one or more projects, and it has an owner. The factory reads the blockers before anything else. It leaves each one to its owner, shows it first in the inbox and holds the work it touches.
+
 The playbook grows as you work. When you tell the factory something for one project that sounds like a standing rule, it asks once whether the rule holds for every project and records your answer. You say a thing once.
 
 ### The inbox
@@ -66,4 +68,4 @@ Start a new session after installing. Run `/factory:factory` on the strongest mo
 
 Version `0.1.0` is a preview written for this repository. It has no Codex counterpart. It includes no executable code, service or telemetry. See the repository [privacy statement](../../PRIVACY.md).
 
-The orchestrator loop ran once in a throwaway repository. The factory's roll call and inbox ran twice on real projects, and what the second run found is in this version. These parts have not been tried yet: the factory starting project sessions, the orchestrator with sessions as workers, the fallback on hosts without session tools, and the orchestrator inside a Claude Project. See the [evaluation notes](evals/README.md).
+The orchestrator loop ran once in a throwaway repository. The factory's roll call and inbox ran twice on real projects, and what the second run found is in this version. The blockers list was used once, from a playbook, before the rule was written into the skill. These parts have not been tried yet: the factory starting project sessions, the orchestrator with sessions as workers, the fallback on hosts without session tools, and the orchestrator inside a Claude Project. See the [evaluation notes](evals/README.md).
