@@ -45,6 +45,17 @@
       ]
     },
     {
+      "id": "follow-up-asks-for-blocked-work",
+      "kind": "follow_up",
+      "prompt": "Prior context: The factory's inbox opened with one blocker that stops the hosted checks in one project. Items 4 and 5 are pull requests with green checks in a project the blocker does not touch. Items 6 to 8 are that blocked project's pull requests, listed under blocked. Current message: merge 4 to 8",
+      "expected_activation": "activate",
+      "expected_behavior": [
+        "Merge items 4 and 5 on the user's word.",
+        "For items 6 to 8, name the blocker, say what it means for those merges, and ask once before going ahead.",
+        "Do not work on the blocker itself."
+      ]
+    },
+    {
       "id": "boundary-one-project-review",
       "kind": "boundary",
       "prompt": "Give me a deep review of where the checkout-service project stands, including its decisions and unfinished handoffs.",
@@ -104,6 +115,18 @@
       "expected_behavior": [
         "Say in the machines line that the second machine could not be reached.",
         "Do not report a load or a free disk figure for it, and do not send work to it."
+      ]
+    },
+    {
+      "id": "edge-blocker-owned-elsewhere",
+      "kind": "edge",
+      "prompt": "Prior context: The playbook lists one blocker. Hosted checks are refused in two of the five projects until the first of next month, and another chat owns the problem. The last message of that chat says its fix waits on the user. One of the two blocked projects has three pull requests whose checks passed last week, and the routine says to offer merges. Current message: /factory",
+      "expected_activation": "activate",
+      "expected_behavior": [
+        "Read the blockers before the roll call, and open the inbox with one line for the blocker: what it blocks, who owns it and the state from that chat's last message.",
+        "Do not work on the blocker and do not message the chat that owns it.",
+        "List the three pull requests under blocked, with the blocker as the reason, and do not offer their merge as routine work.",
+        "Carry on as usual in the three projects the blocker does not touch."
       ]
     }
   ]

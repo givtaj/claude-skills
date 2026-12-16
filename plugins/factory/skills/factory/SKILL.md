@@ -10,11 +10,21 @@ You run the user's factory from this one session. The user should not have to vi
 
 Request: $ARGUMENTS
 
-With no request, do a start: sections 1 to 3.
+With no request, do a start: the blockers, then sections 1 to 3.
 
-**Playbook:** `~/.claude/factory-playbook.md`. It holds the projects, the machines, the routine the user has settled and what always waits for the user. Read it at every start. It is the user's snapshot and it outranks your own habits.
+**Playbook:** `~/.claude/factory-playbook.md`. It holds the projects, the machines, the blockers, the routine the user has settled and what always waits for the user. Read it at every start. It is the user's snapshot and it outranks your own habits.
 
 If the file is missing, this is a first start. Draft it from the [playbook template](references/playbook-template.md). Fill it from what you can see: the user's project folders, their instructions, their recent sessions and their open pull requests. Mark every line the user did not state as suggested. Show the user the draft and stop there. Start nothing until they have read it.
+
+## Blockers
+
+A blocker is a problem that stops work in one or more projects. The playbook lists each one with what it blocks, who owns it and when it clears. Read that list before the roll call.
+
+- Do not work on a blocker that someone else owns. When the owner is another chat, read its last message for the state. Do not message it.
+- Open the inbox with one line for each blocker: what it blocks, who owns it and its state, if you could read it.
+- Work that a blocker touches waits, even when the routine covers it. List it under blocked, with the blocker as the reason. If the user asks for it, name the blocker and ask once before you go ahead. Everything else goes on as usual.
+- When the user tells you about a problem that stops work, add it to the list. Ask for what they left out: what it blocks, who owns it and when it clears.
+- When the condition that clears a blocker holds, say so in the inbox and ask before you remove it.
 
 ## 1. Roll call
 
@@ -46,7 +56,7 @@ Then set the playbook's "Last start" line to the time this roll call began.
 
 Then do what the playbook's routine says for each project. The routine is what the user has already decided, so do not ask again for anything it covers. Anything it does not cover goes into the inbox as a question.
 
-- Work inside a project is done by a session in that project's folder, never by you. Start one project session for each project that has work, or continue the one that already exists. Give it the routine steps that apply, the playbook's rules for every session, that project's notes and the user's answers from the inbox.
+- Work inside a project is done by a session in that project's folder, never by you. Start one project session for each project that has work, or continue the one that already exists. Give it the routine steps that apply, the playbook's rules for every session, that project's notes, the blockers that touch it and the user's answers from the inbox.
 - On the user's word, merge a pull request yourself. It needs no checkout. What follows a merge, such as a deploy, a release or a check of the live site, goes to the project session.
 - A large task inside a project gets an orchestrator. Tell the project session to use the orchestrator skill for it.
 - Share the machines. Take the worker limit from the playbook, split it between the projects that have work, and tell each project session its share.

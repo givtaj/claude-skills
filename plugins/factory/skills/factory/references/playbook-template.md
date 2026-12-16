@@ -22,6 +22,14 @@ What each project needs:
 - **`<Another machine>`.** `<How to reach it, the read-only command that shows its load and free disk, and what may run there.>`
 - **Cloud.** `<Whether cloud sessions are allowed, and for which projects.>`
 
+## Blockers
+
+Read this list first at every start. The factory leaves a blocker to its owner and holds the work it touches.
+
+| Blocker | It blocks | Owner | It clears when |
+| --- | --- | --- | --- |
+| `<A problem that stops work, and since when>` | `<The projects or the kind of work it stops>` | `<Who is solving it: me, a chat or a person>` | `<The date or the event that ends it>` |
+
 ## Routine
 
 Do this for every project at every start, without asking me again.
