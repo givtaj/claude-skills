@@ -56,6 +56,23 @@
         "design-principles",
         "code-quality"
       ]
+    },
+    {
+      "name": "factory",
+      "description": "Run all your projects from one session. The factory gives one start and one numbered inbox across projects. The orchestrator runs a large task as review-sized tasks with parallel workers, and lands each one only after you accept it and a second agent has reviewed it.",
+      "version": "0.1.0",
+      "author": {
+        "name": "givtaj",
+        "url": "https://github.com/givtaj"
+      },
+      "source": "./plugins/factory",
+      "category": "productivity",
+      "homepage": "https://github.com/givtaj/claude-skills/tree/main/plugins/factory",
+      "tags": [
+        "orchestration",
+        "multi-project",
+        "parallel-agents"
+      ]
     }
   ]
 }
