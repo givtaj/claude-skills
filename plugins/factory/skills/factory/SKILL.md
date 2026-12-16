@@ -32,6 +32,7 @@ Check every project in the playbook, and the machines. This step only reads. Run
 
 - **Sessions.** Read the last message of each session in the project's folder that was active since the playbook's "Last start" line, or in the last seven days when there is no such line. A session waits on the user only when that message ends on a question or a held step that is still open, so check its claim against the repository before you list it. A waiting or unread mark alone is not evidence.
 - **Pull requests.** Which are open, whether each is a draft, and the state of its checks.
+- **Default branch.** The state of the checks on its latest commit.
 - **Plans.** Open orchestrator plan files in each project's `plans/` folder, and the state of their tasks.
 - **Machines.** Load, free disk, and whether each machine in the playbook can be reached. For another machine, run the read-only check the playbook gives for it.
 

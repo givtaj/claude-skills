@@ -30,7 +30,7 @@ Start a new session after installation so the new skills are loaded. Plugin skil
 | [`tempo`](./plugins/tempo/) | Productivity · Project operations | Preview `0.1.0` | Reviews project work across sessions, refreshes comparisons, resumes selected work, and follows through on authorized handoffs. Needs the Claude desktop app. |
 | [`response-pipe`](./plugins/response-pipe/) | Productivity | Preview `0.1.0` | Ends replies with the current plan item and linked next steps so you can resume in the same session. |
 | [`simple-stick`](./plugins/simple-stick/) | Productivity | Preview `0.1.0` | Applies Steve Jobs' simplicity rule and Ken Segall's Simple Stick to code, plans, writing and designs: find the simple version first, then cut what nobody would miss. |
-| [`factory`](./plugins/factory/) | Productivity · Project operations | Preview `0.1.0` | Runs all your projects from one session: one start and one numbered inbox across projects, and an orchestrator that runs a large task as review-sized tasks with parallel workers. Written for the Claude desktop app. |
+| [`factory`](./plugins/factory/) | Productivity · Project operations | Preview `0.1.1` | Runs all your projects from one session: one start and one numbered inbox across projects, and an orchestrator that runs a large task as review-sized tasks with parallel workers. Written for the Claude desktop app. |
 
 The `tempo` plugin bundles `tempo`, `tempo-refresh-and-compare`, `tempo-resume` and `tempo-follow-through` so companion links resolve within one package. The `factory` plugin bundles `factory` and `orchestrator`, because the factory hands a large task to an orchestrator.
 

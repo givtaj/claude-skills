@@ -50,7 +50,8 @@ Workers never commit. On "accept T5", a fresh agent that has not seen the worker
 
 - The skills are written for the Code tab of the **Claude desktop app**, where a session can list and start other sessions. On other hosts they fall back to subagents, and the factory sees your pull requests, plans and machines but not your sessions.
 - A Claude Project's coordinator cannot be reached from another session. The factory works through its own sessions beside your Projects, and lists their pull requests so that the same work is not started twice.
-- Pull requests and their checks come from the repository host's command-line tool, such as the GitHub CLI.
+- The app starts a project session only when your own message in the factory's session asks for it. A start that another session passes on runs up to the inbox, and the factory then asks you to say "start" there.
+- Pull requests, default branches and their checks come from the repository host's command-line tool, such as the GitHub CLI.
 - The host notes for [the factory](skills/factory/references/claude-code.md) and [the orchestrator](skills/orchestrator/references/claude-code.md) hold the details.
 
 ## Install
@@ -66,6 +67,6 @@ Start a new session after installing. Run `/factory:factory` on the strongest mo
 
 ## Status
 
-Version `0.1.0` is a preview written for this repository. It has no Codex counterpart. It includes no executable code, service or telemetry. See the repository [privacy statement](../../PRIVACY.md).
+Version `0.1.1` is a preview written for this repository. It has no Codex counterpart. It includes no executable code, service or telemetry. See the repository [privacy statement](../../PRIVACY.md).
 
-The orchestrator loop ran once in a throwaway repository. The factory's roll call and inbox ran twice on real projects, and what the second run found is in this version. The blockers list was used once, from a playbook, before the rule was written into the skill. These parts have not been tried yet: the factory starting project sessions, the orchestrator with sessions as workers, the fallback on hosts without session tools, and the orchestrator inside a Claude Project. See the [evaluation notes](evals/README.md).
+The orchestrator loop ran once in a throwaway repository. The factory's roll call and inbox ran three times on real projects, and what the second and third runs found is in this version. The third run followed the blockers rule as written in the skill. These parts have not been tried yet: the factory starting project sessions, a start from a schedule, the orchestrator with sessions as workers, the fallback on hosts without session tools, and the orchestrator inside a Claude Project. See the [evaluation notes](evals/README.md).

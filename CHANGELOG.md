@@ -56,3 +56,14 @@ All notable changes to published plugins are recorded here. Versions follow sema
 ### Validation status
 
 - Structural validation. The orchestrator loop ran once in a throwaway repository with subagents as workers. The factory's roll call and inbox ran twice on real projects, and the second run's findings are in this version. The blockers list was used once from a playbook, before the rule was written into the skill. Replay of the request sets in Claude Code is pending.
+
+## factory 0.1.1 - Unreleased
+
+### Changed
+
+- `factory` also reads the checks on the latest commit of each project's default branch in the roll call. A project with a red default branch and no open pull request no longer looks quiet.
+- Host notes for the Claude desktop app: a start that reaches the factory through another session's message starts no project session, and the factory asks the user to say "start" in its own session. On GitHub, the factory reads every check on the default branch's latest commit, because the newest run can be green while another run on the same commit is red.
+
+### Validation status
+
+- Structural validation. Both changes come from a third run of the roll call and inbox on real projects, which also followed the blockers rule as written in the skill. The changed text has not run in a start. Replay of the request sets in Claude Code is pending.
